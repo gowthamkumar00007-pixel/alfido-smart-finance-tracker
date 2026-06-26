@@ -1,0 +1,76 @@
+========================================================================
+ALFIDO TECH INTERNSHIP ASSESSMENT REPORT
+========================================================================
+DOMAIN: Frontend Web Development
+TASK NUMBER: 2
+TASK TITLE: Smart Finance Tracker (JavaScript Mini Project)
+INTERN NAME: Gowtham
+SUBMISSION DATE: June 2026
+========================================================================
+
+1. TASK OBJECTIVE & OVERVIEW
+------------------------------------------------------------------------
+The core metric of this task is to engineer a client-side localized 
+financial state dashboard. The application provides mathematical 
+computation streams managing user-defined monetary inputs, real-time 
+calculation metrics, UI ledger sorting filters, and persistent data storage.
+
+Key Project Specifications Met:
+- Client-side data persistence managed natively via localStorage array nodes.
+- Real-time arithmetic state rendering for Net, Inflow, and Outflow values.
+- Dynamic DOM injection for multi-state ledger items.
+- UI display filter toggles managing separate transactional categories.
+
+2. LOCAL SOURCE DIRECTORY TREE
+------------------------------------------------------------------------
+The project root directory is constructed with strict modular file splitting 
+to ensure separation of structural concerns:
+
+Alfido_Task2_FinanceTracker/
+├── index.html                  (Semantic UI Layout & Panel Structure)
+├── style.css                   (Custom OLED Scrollbar & State Animation Logic)
+├── script.js                   (State Array Math & Reactive DOM Pipeline)
+├── 01_empty_ledger_view.png    (Verified Initial State UI Screenshot)
+└── 02_active_ledger_view.png   (Verified Active Calculation System Screenshot)
+
+3. VERSION CONTROL OPERATIONS
+------------------------------------------------------------------------
+The following terminal operations will be executed to sync the local 
+development workspace with the cloud server node:
+
+$ git init
+$ git add .
+$ git commit -m "Initial commit: Production-ready local budget engine deployed"
+$ git remote add origin [PASTE YOUR TASK 2 REPOSITORY URL HERE]
+$ git branch -M main
+$ git push -u origin main
+
+4. HOSTED PRODUCTION DELIVERABLES
+------------------------------------------------------------------------
+- Source Code Repository: [PASTE YOUR TASK 2 REPOSITORY URL HERE]
+- Live Production URL:    [PASTE YOUR TASK 2 LIVE GITHUB PAGES URL HERE]
+
+5. STATE CALCULATION CORE LOGIC SNIPPET
+------------------------------------------------------------------------
+The following arithmetic aggregation method maps the local array items to 
+extract, sum, and format floating-point data streams directly to the DOM:
+
+function calculateMetrics() {
+    const income = transactions
+        .filter(t => t.type === 'income')
+        .reduce((sum, t) => sum + t.amount, 0);
+
+    const expenses = transactions
+        .filter(t => t.type === 'expense')
+        .reduce((sum, t) => sum + t.amount, 0);
+
+    const net = income - expenses;
+
+    netBalanceEl.textContent = `₹${net.toFixed(2)}`;
+    totalIncomeEl.textContent = `+₹${income.toFixed(2)}`;
+    totalExpensesEl.textContent = `-₹${expenses.toFixed(2)}`;
+}
+
+========================================================================
+END OF ASSESSMENT REPORT
+========================================================================

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Finance Tracker | Portfolio Suite</title>
+    <!-- Tailwind CSS Engine CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Vector Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Interceptor -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-[#0b0f19] text-gray-100 min-h-screen font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-400">
+
+    <!-- Global Application Wrapper -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Header Node -->
+        <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 pb-6 border-b border-gray-800 gap-4">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-500 bg-clip-text text-transparent">
+                    <i class="fa-solid fa-wallet mr-2"></i>Smart Finance Tracker
+                </h1>
+                <p class="text-sm text-gray-400 mt-1">Automated local state budget monitoring matrix.</p>
+            </div>
+            <div class="flex items-center gap-3 bg-gray-900/60 backdrop-blur border border-gray-800 px-4 py-2 rounded-xl text-xs font-mono text-gray-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                Local State Engine Active
+            </div>
+        </header>
+
+        <!-- Dynamic Metrics Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <!-- Net Balance Panel -->
+            <div class="bg-gradient-to-br from-gray-900 to-[#131b2e] border border-gray-800 p-6 rounded-2xl shadow-xl relative overflow-hidden group">
+                <div class="absolute -right-4 -bottom-4 text-gray-800/20 text-7xl transition-transform duration-500 group-hover:scale-110">
+                    <i class="fa-solid fa-scale-balanced"></i>
+                </div>
+                <h3 class="text-xs font-semibold tracking-wider text-gray-400 uppercase mb-2">Net Financial Liquidity</h3>
+                <p id="netBalance" class="text-3xl font-bold font-mono tracking-tight text-white">₹0.00</p>
+            </div>
+
+            <!-- Income Analytics Panel -->
+            <div class="bg-gradient-to-br from-gray-900 to-[#0d1f1a] border border-gray-800/80 p-6 rounded-2xl shadow-xl relative overflow-hidden group">
+                <div class="absolute -right-4 -bottom-4 text-emerald-900/10 text-7xl transition-transform duration-500 group-hover:scale-110">
+                    <i class="fa-solid fa-circle-arrow-up"></i>
+                </div>
+                <h3 class="text-xs font-semibold tracking-wider text-gray-400 uppercase mb-2">Aggregate Inflow</h3>
+                <p id="totalIncome" class="text-3xl font-bold font-mono tracking-tight text-emerald-400">+₹0.00</p>
+            </div>
+
+            <!-- Expense Analytics Panel -->
+            <div class="bg-gradient-to-br from-gray-900 to-[#24141a] border border-gray-800/80 p-6 rounded-2xl shadow-xl relative overflow-hidden group">
+                <div class="absolute -right-4 -bottom-4 text-rose-900/10 text-7xl transition-transform duration-500 group-hover:scale-110">
+                    <i class="fa-solid fa-circle-arrow-down"></i>
+                </div>
+                <h3 class="text-xs font-semibold tracking-wider text-gray-400 uppercase mb-2">Aggregate Outflow</h3>
+                <p id="totalExpenses" class="text-3xl font-bold font-mono tracking-tight text-rose-400">-₹0.00</p>
+            </div>
+        </section>
+
+        <!-- Operations Workspace -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Data Entry Node -->
+            <div class="lg:col-span-5 bg-gray-900/40 border border-gray-800/80 p-6 rounded-2xl backdrop-blur-md">
+                <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-teal-400"></i>Append Transaction
+                </h2>
+                <form id="transactionForm" class="space-y-4" autocomplete="off">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Description Statement</label>
+                        <input type="text" id="descInput" required placeholder="e.g., Cloud Server Node API" 
+                            class="w-full bg-gray-950 border border-gray-800 focus:border-teal-500 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-teal-500 transition-all placeholder:text-gray-600">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Quantum (Value)</label>
+                            <input type="number" step="0.01" id="amountInput" required placeholder="0.00" 
+                                class="w-full bg-gray-950 border border-gray-800 focus:border-teal-500 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-teal-500 transition-all placeholder:text-gray-600 font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Classification</label>
+                            <select id="typeInput" class="w-full bg-gray-950 border border-gray-800 focus:border-teal-500 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-teal-500 transition-all">
+                                <option value="income">Income (+)</option>
+                                <option value="expense">Expense (-)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-gray-950 font-bold py-3 px-4 rounded-xl text-sm transition-all shadow-lg shadow-emerald-900/20 active:scale-[0.98] cursor-pointer mt-2">
+                        Commit Transaction
+                    </button>
+                </form>
+            </div>
+
+            <!-- Ledger View Node -->
+            <div class="lg:col-span-7 flex flex-col min-h-[400px]">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-cyan-400"></i>Transaction Ledger
+                    </h2>
+                    <!-- Utility Filters -->
+                    <div class="flex bg-gray-950 p-1 border border-gray-800 rounded-xl text-xs font-medium">
+                        <button id="filterAll" class="px-3 py-1.5 rounded-lg text-white bg-gray-800 shadow cursor-pointer transition-all">All</button>
+                        <button id="filterIncome" class="px-3 py-1.5 rounded-lg text-gray-400 hover:text-white cursor-pointer transition-all">Income</button>
+                        <button id="filterExpense" class="px-3 py-1.5 rounded-lg text-gray-400 hover:text-white cursor-pointer transition-all">Expenses</button>
+                    </div>
+                </div>
+
+                <!-- Ledger Target Stream -->
+                <div class="flex-1 bg-gray-900/20 border border-gray-800/60 rounded-2xl overflow-hidden flex flex-col">
+                    <ul id="ledgerList" class="divide-y divide-gray-800/60 overflow-y-auto max-h-[360px] custom-scrollbar flex-1 p-2 space-y-2">
+                        <!-- Dynamic updates injected here by script.js -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script Entry Target Link -->
+    <script src="script.js"></script>
+</body>
+</html>
